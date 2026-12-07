@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Вратарь. 13 недель">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10224f"/>
+      <stop offset="1" stop-color="#04060c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#1b3b8a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1b3b8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <!-- сетка ворот -->
+  <g stroke="#7cc4ff" stroke-opacity="0.28" stroke-width="3">
+    <path d="M139 150V380M182 150V380M225 150V380M268 150V380M311 150V380M354 150V380M397 150V380"/>
+    <path d="M96 190H416M96 230H416M96 270H416M96 310H416M96 350H416"/>
+  </g>
+  <!-- штанги ворот -->
+  <path d="M96 380V150H416V380" fill="none" stroke="#e8eeff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 384H448" stroke="#4d8dff" stroke-width="8" stroke-linecap="round"/>
+  <!-- цифра -->
+  <text x="256" y="330" text-anchor="middle" font-family="Figtree, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="170" fill="#7cc4ff">13</text>
+  <!-- мяч у верхнего угла -->
+  <circle cx="420" cy="116" r="30" fill="#e8eeff"/>
+  <path d="M420 100l13 9-5 15h-16l-5-15z" fill="#04060c" opacity="0.85"/>
+</svg>
