@@ -312,6 +312,15 @@ th{color:var(--mute);font-weight:600;font-size:.8rem;letter-spacing:.04em}
 .ex-card summary::-webkit-details-marker{display:none}
 .ex-card summary small{font-family:var(--font-b);font-weight:500;color:var(--mute);font-size:.8rem}
 .ex-body{padding:0 16px 14px;font-size:.93rem}
+.vid{margin:2px 0 12px}
+.vid-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid rgba(124,196,255,.28);background:linear-gradient(135deg,rgba(77,141,255,.22),rgba(20,26,74,.35));color:var(--ink,#e8eeff);font:600 .95rem/1.25 var(--font-body,inherit);text-align:left;text-decoration:none;cursor:pointer}
+.vid-btn small{font-weight:400;font-size:.8rem;color:var(--muted,#8a9bbf)}
+.vid-btn:hover{border-color:rgba(124,196,255,.55)}
+.vid-btn:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(124,196,255,.18)}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-src{display:inline-block;margin-top:6px;font-size:.8rem;color:#7cc4ff}
+.vid-off{margin:6px 0 0;font-size:.85rem;color:var(--warn,#f0b429)}
 .ex-body h4{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--glow);margin:10px 0 4px}
 .ex-body ol,.ex-body ul{margin:0;padding-left:20px}
 .ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
@@ -475,6 +484,7 @@ th{color:var(--mute);font-weight:600;font-size:.8rem;letter-spacing:.04em}
 
 <script src="lib/lottie_light.min.js"></script>
 <script src="data.js"></script>
+<script src="videos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

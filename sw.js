@@ -1,7 +1,7 @@
 /* Работа без интернета: своё приложение берём из кэша и обновляем в фоне, шрифты кэшируем после первой загрузки. */
-const VERSION = "vratar-v1";
+const VERSION = "vratar-v2";
 const SHELL = [
-  "./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest",
+  "./", "./index.html", "./app.js", "./data.js", "./videos.js", "./manifest.webmanifest",
   "./lib/lottie_light.min.js", "./anim/check.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"
 ];

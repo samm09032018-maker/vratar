@@ -467,8 +467,27 @@ function progHtml(p) {
   return '<div class="glass prog' + (full ? " full" : "") + '" id="prog"><div class="prog-top"><span id="progTxt">Сделано ' + p.done + ' из ' + p.total + ' · ' + p.pct + '%</span><span class="prog-done" id="progDone"' + (full ? "" : " hidden") + '>Тренировка сделана</span></div>' +
     '<div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p.pct + '" aria-label="Выполнение тренировки"><i class="prog-fill" style="width:' + p.pct + '%"></i><b class="prog-shim" style="left:' + p.pct + '%"></b></div></div>';
 }
-function exMoreHtml(ex) {
-  return '<h4>Как делать</h4><ol>' + ex.how.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' +
+/* Видео техники: ролик YouTube грузится только по нажатию, ссылка на другой сайт открывается в новой вкладке. */
+const VIDS = window.VIDEOS || {};
+function vidHtml(id) {
+  const v = VIDS[id];
+  if (!v) return "";
+  const lang = v.lang === "en" ? " · на английском" : "";
+  const src = esc((v.ch || "") + lang);
+  if (v.type === "link") {
+    return '<div class="vid"><a class="vid-btn" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">▶ Видео техники<small>' + src + ' · откроется на сайте</small></a></div>';
+  }
+  return '<div class="vid" data-vidbox="' + esc(id) + '"><button type="button" class="vid-btn" data-vid="' + esc(id) + '">▶ Видео техники<small>' + src + '</small></button></div>';
+}
+function vidPlay(box, id) {
+  const v = VIDS[id];
+  if (!navigator.onLine) { box.insertAdjacentHTML("beforeend", '<p class="vid-off">Видео откроется, когда будет интернет.</p>'); return; }
+  const q = "?rel=0&playsinline=1&autoplay=1" + (v.start ? "&start=" + Number(v.start) : "");
+  box.innerHTML = '<div class="vid-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + q + '" title="' + esc(v.t || "Видео техники") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>' +
+    '<a class="vid-src" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + (v.start ? "&t=" + Number(v.start) + "s" : "") + '" target="_blank" rel="noopener noreferrer">' + esc(v.t || "Открыть на YouTube") + ' · ' + esc(v.ch || "YouTube") + '</a>';
+}
+function exMoreHtml(ex, id) {
+  return vidHtml(id) + '<h4>Как делать</h4><ol>' + ex.how.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' +
     '<h4>Главное</h4><p>' + esc(ex.tip) + '</p>' +
     '<h4>Частые ошибки</h4><ul>' + ex.err.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' +
     '<h4>Чем заменить</h4><p>' + esc(ex.swap) + '</p>' +
@@ -490,7 +509,7 @@ function exRowHtml(bi, ii, it, key, ds, done, sets) {
       '<div class="e1" data-e1="' + it.ex + '">' + (isNaN(b) ? "Примерный максимум появится, когда запишешь вес и повторы" : "Примерный максимум: ≈ " + fmtN(round5(b)) + " кг") + '</div>' +
       (hint ? '<div class="hint">' + hint + '</div>' : "") + '</div>';
   }
-  h += '<div class="exr-more" hidden data-moreof="' + k + '">' + exMoreHtml(ex) + '</div></li>';
+  h += '<div class="exr-more" hidden data-moreof="' + k + '">' + exMoreHtml(ex, it.ex) + '</div></li>';
   return h;
 }
 function testsBlockHtml(week) {
@@ -577,7 +596,7 @@ function exListHtml() {
   if (!ids.length) return '<div class="glass note">Ничего не найдено.</div>';
   return '<div class="ex-grid">' + ids.map(id => {
     const e = P.ex[id], isMain = MAINS.indexOf(id) >= 0;
-    return '<details class="glass ex-card"><summary><span>' + esc(e.n) + (isMain ? ' <span style="color:var(--warn)" aria-label="главное">★</span>' : "") + '</span><small>' + esc(P.groups[e.g] || "") + '</small></summary><div class="ex-body">' +
+    return '<details class="glass ex-card"><summary><span>' + esc(e.n) + (isMain ? ' <span style="color:var(--warn)" aria-label="главное">★</span>' : "") + '</span><small>' + esc(P.groups[e.g] || "") + '</small></summary><div class="ex-body">' + vidHtml(id) +
       '<h4>Как делать</h4><ol>' + e.how.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol><h4>Главное</h4><p>' + esc(e.tip) + '</p><h4>Частые ошибки</h4><ul>' + e.err.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul>' +
       '<h4>Чем заменить</h4><p>' + esc(e.swap) + '</p><h4>Зачем вратарю</h4><p>' + esc(e.why) + '</p><h4>Где в программе</h4><p>' + (exDays[id] ? esc(exDays[id].join(", ")) : "Пока не стоит ни в одном дне") + '</p></div></details>';
   }).join("") + '</div>';
@@ -802,6 +821,7 @@ function onClick(e) {
     if (on) st[k] = true; else delete st[k];
     store.set("vr.done." + ds, st); setChk(el, on, true); updateProgress(); haptic(); return;
   }
+  if ((el = t.closest("[data-vid]"))) { vidPlay(el.closest("[data-vidbox]"), el.dataset.vid); return; }
   if ((el = t.closest("[data-more]"))) {
     const box = $('[data-moreof="' + el.dataset.more + '"]'), open = box.hidden;
     box.hidden = !open; el.setAttribute("aria-expanded", open); return;
