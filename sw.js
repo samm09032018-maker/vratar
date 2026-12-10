@@ -1,5 +1,5 @@
 /* Работа без интернета: своё приложение берём из кэша и обновляем в фоне, шрифты кэшируем после первой загрузки. */
-const VERSION = "vratar-v3";
+const VERSION = "vratar-v5";
 const SHELL = [
   "./", "./index.html", "./app.js", "./data.js", "./videos.js", "./manifest.webmanifest",
   "./lib/lottie_light.min.js", "./anim/check.json",
@@ -7,7 +7,8 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" — берём свежие файлы с сервера, а не из HTTP-кэша браузера
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -26,7 +27,8 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: own && req.mode === "navigate" });
-      const network = fetch(req)
+      // свои файлы (кроме навигации) обновляем в фоне мимо HTTP-кэша, чтобы правки доходили сразу
+      const network = fetch(own && req.mode !== "navigate" ? new Request(req, { cache: "no-cache" }) : req)
         .then((res) => {
           if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
           return res;

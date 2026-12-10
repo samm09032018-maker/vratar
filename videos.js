@@ -559,5 +559,133 @@ window.VIDEOS = {
   "ch": "Petroski Physio",
   "lang": "en",
   "start": 0
+ },
+ "incline-curl": {
+  "type": "youtube",
+  "id": "1gCfaEWk_Ds",
+  "t": "How to Incline Dumbbell Curl | Form Tutorial",
+  "ch": "Physique Development",
+  "lang": "en",
+  "start": 0
+ },
+ "preacher-curl": {
+  "type": "youtube",
+  "id": "e7X6G07KnPI",
+  "t": "EZ-Bar Preacher Curl | Proper Form Tutorial for Bigger Biceps",
+  "ch": "FIT.nl",
+  "lang": "en",
+  "start": 0
+ },
+ "oh-triceps": {
+  "type": "youtube",
+  "id": "IJ6J7EKprsc",
+  "t": "Two-Arm Overhead Triceps Extension with Dumbbells Tutorial",
+  "ch": "Dr. Allan Bacon",
+  "lang": "en",
+  "start": 0
+ },
+ "db-french": {
+  "type": "youtube",
+  "id": "8ncEJDm7Cig",
+  "t": "Dumbbell Skull Crusher Tutorial | Lying Triceps Exercise | Proper Step by Step Guide",
+  "ch": "Lean Physique Lab",
+  "lang": "en",
+  "start": 0
+ },
+ "hammer-curl": {
+  "type": "youtube",
+  "id": "G7hy-AxQwcQ",
+  "t": "How To PROPERLY Hammer Curl For Bigger Biceps (FIX YOUR FORM NOW)",
+  "ch": "Colossus Fitness",
+  "lang": "en",
+  "start": 0
+ },
+ "reverse-curl": {
+  "type": "youtube",
+  "id": "aIrvcBlNHBA",
+  "t": "Standing EZ Bar Reverse Curl",
+  "ch": "FITASTIC",
+  "lang": "en",
+  "start": 0
+ },
+ "pushdown-1arm": {
+  "type": "youtube",
+  "id": "T-VqDSPFnOI",
+  "t": "Single Arm Reverse Tricep Pushdown (Exercise Library)",
+  "ch": "Horton Barbell",
+  "lang": "en",
+  "start": 0
+ },
+ "kickback": {
+  "type": "youtube",
+  "id": "RBwHi2KsMFo",
+  "t": "Single Arm Dumbbell Tricep Kickback",
+  "ch": "FITASTIC",
+  "lang": "en",
+  "start": 0
+ },
+ "db-reverse-lunge": {
+  "type": "youtube",
+  "id": "jklUSipBe28",
+  "t": "DB Reverse Lunge (Exercise Library)",
+  "ch": "Horton Barbell",
+  "lang": "en",
+  "start": 0
+ },
+ "hack-squat": {
+  "type": "youtube",
+  "id": "36_EC-MgVz8",
+  "t": "The Hack Squat Guide: Form, Muscles, and Mistakes to Avoid",
+  "ch": "Muscle & Motion",
+  "lang": "en",
+  "start": 0
+ },
+ "db-press-neutral": {
+  "type": "youtube",
+  "id": "Q7omzf7Bt1I",
+  "t": "Dumbbell Neutral Grip Bench Press - OPEX Exercise Library",
+  "ch": "OPEX Fitness",
+  "lang": "en",
+  "start": 0
+ },
+ "incline-fly": {
+  "type": "youtube",
+  "id": "hzzqzAfTeAE",
+  "t": "Incline DB Fly (Exercise Library)",
+  "ch": "Horton Barbell",
+  "lang": "en",
+  "start": 0
+ },
+ "sl-hip-thrust": {
+  "type": "youtube",
+  "id": "J3qfu-rQgus",
+  "t": "Single Leg Dumbbell Hip Thrust",
+  "ch": "The Barbell Physio",
+  "lang": "en",
+  "start": 0
+ },
+ "db-lunge-static": {
+  "type": "youtube",
+  "id": "Ca9P1Te6vvA",
+  "t": "DB Split Squat (Exercise Library)",
+  "ch": "Horton Barbell",
+  "lang": "en",
+  "start": 0
+ },
+ "db-row": {
+  "type": "youtube",
+  "id": "ZRSGpBUVcNw",
+  "t": "How To Do Single Arm Dumbbell Rows",
+  "ch": "PureGym",
+  "lang": "en",
+  "start": 0
+ },
+ "cable-lateral": {
+  "type": "youtube",
+  "id": "qghfvzcoS2I",
+  "t": "Cable Lateral Raise (Exercise Library)",
+  "ch": "Horton Barbell",
+  "lang": "en",
+  "start": 0
  }
 };
