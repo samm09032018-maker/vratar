@@ -1,5 +1,5 @@
 /* Работа без интернета: своё приложение берём из кэша и обновляем в фоне, шрифты кэшируем после первой загрузки. */
-const VERSION = "vratar-v2";
+const VERSION = "vratar-v3";
 const SHELL = [
   "./", "./index.html", "./app.js", "./data.js", "./videos.js", "./manifest.webmanifest",
   "./lib/lottie_light.min.js", "./anim/check.json",

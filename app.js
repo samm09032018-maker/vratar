@@ -157,12 +157,22 @@ const TI = todayInfo();
 const REALWEEK = clamp(TI.week, 1, WEEKS);
 const state = { tab: "today", week: REALWEEK, dow: TI.dow, exQ: "", exG: "", lift: MAINS[0] };
 
+/* Чередование А/Б: в недели из P.rotation[it.rot] вместо упражнения идёт его замена (набор Б). Индексы bi/ii не меняются. */
+function isSetB(it, week) { return !!(it.alt && P.rotation && P.rotation[it.rot] && P.rotation[it.rot].indexOf(week) >= 0); }
+function effItem(it, week) { return isSetB(it, week) ? Object.assign({}, it, { ex: it.alt, start: it.altStart || it.start }) : it; }
+function setLabel(day, week) {
+  const its = [];
+  day.blocks.forEach(b => b.items.forEach(it => { if (it.alt) its.push(it); }));
+  if (!its.length) return "";
+  const grp = its.some(it => it.rot === "arms") ? "arms" : its[0].rot;
+  return P.rotation && P.rotation[grp] && P.rotation[grp].indexOf(week) >= 0 ? "Набор Б" : "Набор А";
+}
 function visibleBlocks(day, week) {
   const key = phaseOf(week).key, isTest = P.testWeeks.indexOf(week) >= 0 && day.id === "thu", out = [];
   day.blocks.forEach((b, bi) => {
     if (isTest && b.title === "Скорость") return; // по тексту данных: в недели тестов вместо блока «Скорость» тесты
     const items = [];
-    b.items.forEach((it, ii) => { if (it.rx && it.rx[key] != null) items.push({ it, ii }); });
+    b.items.forEach((it, ii) => { if (it.rx && it.rx[key] != null) items.push({ it: effItem(it, week), ii }); });
     if (items.length) out.push({ b, bi, items });
   });
   return out;
@@ -539,7 +549,7 @@ function renderToday() {
   if (TI.diff < 0) h += '<div class="banner"><span>Старт ' + fmtLong(START) + '</span><span class="small">Пока показана неделя 1</span></div>';
   if (TI.week > WEEKS) h += '<div class="banner ok"><span>Программа завершена</span><button type="button" class="btn btn-primary btn-sm" data-go="tests">Перейти к тестам</button></div>';
   h += summaryHtml() + weekNavHtml() + dayChipsHtml();
-  h += '<div class="day-h"><h3>' + esc(day.name) + '</h3><div class="row"><span class="badge">' + esc(TYPES[day.type] || day.type) + '</span><span class="badge">' + esc(day.time) + '</span><span class="badge">' + fmtLong(date) + '</span></div></div>';
+  h += '<div class="day-h"><h3>' + esc(day.name) + '</h3><div class="row"><span class="badge">' + esc(TYPES[day.type] || day.type) + '</span><span class="badge">' + esc(day.time) + '</span><span class="badge">' + fmtLong(date) + '</span>' + (setLabel(day, week) ? '<span class="badge">' + setLabel(day, week) + '</span>' : "") + '</div></div>';
   h += '<div class="glass note">' + esc(day.note) + '</div>';
   const vb = visibleBlocks(day, week), pr = dayProgress(day, week, ds), done = store.get("vr.done." + ds, {}), sets = store.get("vr.sets." + ds, {});
   if (P.testWeeks.indexOf(week) >= 0 && day.id === "thu") h += testsBlockHtml(week);
@@ -589,7 +599,7 @@ function renderPhases() {
 
 /* ---------- вкладка «Упражнения» ---------- */
 const exDays = {};
-P.days.forEach(d => d.blocks.forEach(b => b.items.forEach(it => { (exDays[it.ex] = exDays[it.ex] || []); if (exDays[it.ex].indexOf(d.short) < 0) exDays[it.ex].push(d.short); })));
+P.days.forEach(d => d.blocks.forEach(b => b.items.forEach(it => [it.ex, it.alt].forEach(id => { if (!id) return; (exDays[id] = exDays[id] || []); if (exDays[id].indexOf(d.short) < 0) exDays[id].push(d.short); }))));
 function exListHtml() {
   const q = state.exQ.trim().toLowerCase(), g = state.exG;
   const ids = Object.keys(P.ex).filter(id => { const e = P.ex[id]; return (!g || e.g === g) && (!q || (e.n + " " + e.swap + " " + e.why + " " + e.tip).toLowerCase().indexOf(q) >= 0); });
